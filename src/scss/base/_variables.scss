@@ -1,0 +1,27 @@
+$fuente_principal: "Inter", "Segoe UI", system-ui, sans-serif;
+
+// Paleta modo día
+$primario: #FF942E;    // Naranja intenso
+$secundario: #FF4D67;  // Coral vibrante
+$acento: #A855F7;      // Violeta luminoso
+$negro: #3B2054;       // Ciruela oscuro
+$blanco: #FFF5E8;      // Blanco cálido
+$gris: #E8CBD9;        // Rosa suave
+$superficie: #58294E;  // Ciruela rojizo
+$borde: rgba(255, 230, 210, .25);
+$radio: 2.4rem;
+
+// Paleta modo noche
+$noche_fondo: #070b1b;
+$noche_tarjeta_inicio: rgba(17, 22, 57, .40);
+$noche_tarjeta_fin: rgba(5, 12, 29, .50);
+$noche_borde: rgba(107, 120, 210, .28);
+$noche_escena: darkblue;
+$noche_luna: #dceaff;
+
+
+// Media queries de tu plantilla (mobile first)
+$telefono: 480px;
+$tablet: 768px;
+$desktop: 1200px;
+$desktopXL: 1400px;

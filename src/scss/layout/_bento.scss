@@ -1,0 +1,140 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+
+    @include m.tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.8rem;
+    }
+    @include m.desktop {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+  &__card {
+    --card-accent: #ac9aff;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 2.15rem;
+    border-radius: v.$radio;
+    scroll-margin-top: 2rem;
+
+    // Glassmorphism
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .14),
+        rgba(15, 23, 42, .25)
+    );
+
+    border: 1px solid rgba(255, 255, 255, .25);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, .25),
+        inset 0 1px 0 rgba(255, 255, 255, .25);
+
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+
+    // Diseño responsive
+    @include m.tablet {
+        padding: 2.4rem;
+    }
+
+    @include m.desktop {
+        grid-column: span 4;
+    }
+
+    // Modificadores BEM
+    &--diccionario {
+        @include m.desktop {
+            grid-column: span 5;
+        }
+    }
+
+    &--muebles {
+        --card-accent: #7ce9d9;
+
+        @include m.desktop {
+            grid-column: span 7;
+        }
+    }
+
+    &--administracion {
+        --card-accent: #9dc5ff;
+    }
+
+    &--cancion {
+        --card-accent: #d1adff;
+    }
+
+    &--dia-noche {
+        --card-accent: #8ecbff;
+    }
+
+    &--turnos {
+        --card-accent: #8dd8ff;
+
+        @include m.desktop {
+            grid-column: span 7;
+        }
+    }
+
+    &--contrasena {
+        @include m.desktop {
+            grid-column: span 5;
+        }
+    }
+
+    &--taller {
+        --card-accent: #a8bcf9;
+    }
+
+    &--productos {
+        --card-accent: #83e1cf;
+    }
+
+    &--veterinaria {
+        --card-accent: #c6aaff;
+    }
+}
+
+    &__encabezado {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        min-height: 3.2rem;
+    }
+    &__numero {
+        flex: 0 0 auto;
+        padding: .4rem .7rem;
+        min-width: 2.9rem;
+        border-radius: .65rem;
+        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(6, 13, 33, .23);
+        color: var(--card-accent);
+        font-size: 1.2rem;
+        font-weight: 750;
+        text-align: center;
+        letter-spacing: .015em;
+    }
+    &__titulo {
+        font-size: clamp(1.85rem, 1.75vw, 2.15rem);
+        font-weight: 720;
+        line-height: 1.22;
+        letter-spacing: -.035em;
+    }
+    &__descripcion {
+        font-size: 1.4rem;
+        line-height: 1.55;
+        color: v.$gris;
+        margin-bottom: 1.9rem;
+    }
+}

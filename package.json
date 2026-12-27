@@ -1,0 +1,26 @@
+{
+  "name": "trabajo-integrador-js",
+  "version": "1.0.0",
+  "description": "Evaluación final de JavaScript avanzado con Sass y Gulp",
+  "type": "module",
+  "scripts": {
+    "sass": "sass --watch src/scss:build/css",
+    "dev": "gulp",
+    "build": "gulp build"
+  },
+  "keywords": [
+    "SASS",
+    "NPM",
+    "Gulp"
+  ],
+  "author": "Sebastian Serruto @neosebas",
+  "license": "ISC",
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-sass": "^6.0.1",
+    "sass": "^1.105.1"
+  },
+  "dependencies": {
+    "sweetalert2": "^11.26.40"
+  }
+}

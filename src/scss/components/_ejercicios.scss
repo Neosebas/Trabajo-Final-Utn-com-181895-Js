@@ -1,0 +1,277 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.carrito {
+    position: relative;
+    margin-left: auto;
+    flex: 0 0 3.9rem;
+    width: 3.9rem;
+    height: 3.9rem;
+    display: grid;
+    place-items: center;
+    background: rgba(221, 237, 255, .86);
+    border-radius: 1rem;
+    &__imagen { width: 2.8rem; height: 2.8rem; object-fit: contain; }
+    &__cantidad {
+        position: absolute;
+        right: -.6rem;
+        top: -.6rem;
+        min-width: 2.1rem;
+        padding: .15rem .45rem;
+        border-radius: 2rem;
+        background: #83e6d8;
+        color: #112a2d;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        font-weight: 800;
+        text-align: center;
+        border: 2px solid #243a51;
+    }
+}
+.producto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: .5rem;
+    @include m.desktop { gap: 2rem; }
+    &__imagen {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, .12);
+    }
+    &__detalle { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
+    &__nombre { font-size: 1.8rem; font-weight: 720; letter-spacing: -.03em; }
+    &__descripcion { color: v.$gris; font-size: 1.35rem; }
+    &__precio { font-size: 2.5rem; font-weight: 750; color: #b7f4e8; line-height: 1.2; }
+    .boton { margin-top: .4rem; width: 100%; }
+}
+.compra {
+    &__acciones {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.1rem;
+        margin-top: 1.6rem;
+    }
+    &__total {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        min-width: 14rem;
+        border: 1px solid rgba(102, 224, 205, .28);
+        border-radius: 1.1rem;
+        background: rgba(49, 173, 163, .17);
+        color: #c7f5ec;
+        padding: .8rem 1.1rem;
+        span { font-size: 1.3rem; }
+        strong { font-size: 1.95rem; font-weight: 740; }
+    }
+}
+.cancion {
+    &__frase {
+        min-height: 9rem;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(187, 158, 253, .21);
+        border-radius: 1.3rem;
+        background: linear-gradient(140deg, rgba(144, 108, 218, .18), rgba(47, 58, 103, .25));
+        margin-bottom: 1.7rem;
+        padding: 1.5rem;
+        p { font-weight: 650; font-size: 2.15rem; line-height: 1.4; letter-spacing: -.025em; text-align: center; color: #eee5ff; overflow-wrap: anywhere; }
+    }
+}
+.escena {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 19rem;
+    padding: 2rem;
+    border-radius: 1.4rem;
+    background: linear-gradient(180deg, #97d4fb 0%, #bceaff 62%, #eef5d0 100%);
+    &__sol {
+        position: absolute;
+        top: 3.4rem;
+        left: 12%;
+        width: 5.4rem;
+        height: 5.4rem;
+        background: #fff0a3;
+        border-radius: 50%;
+        box-shadow: 0 0 30px rgba(255, 228, 111, .65);
+        z-index: -1;
+    }
+    &__colina {
+        position: absolute;
+        width: 115%;
+        height: 70%;
+        bottom: -45%;
+        border-radius: 50% 50% 0 0;
+        z-index: -1;
+        &--primera { left: -40%; background: #73bdac; transform: rotate(12deg); }
+        &--segunda { right: -27%; background: #4e9c92; transform: rotate(-14deg); }
+    }
+    &__titulo {
+        border: 1px solid rgba(21, 39, 75, .16);
+        background: rgba(250, 253, 255, .85);
+        border-radius: .9rem;
+        padding: .8rem 2rem;
+        font-size: 1.6rem;
+        font-weight: 750;
+        color: #203457;
+        cursor: default;
+    }
+    &__murcielago {
+        position: absolute;
+        width: 10.5rem;
+        right: 3rem;
+        top: 6rem;
+    }
+}
+.turnos {
+    &__consultas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        gap: 1.6rem;
+    }
+}
+.requisitos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 .2rem;
+    display: grid;
+    gap: .45rem;
+    color: v.$gris;
+    font-size: 1.25rem;
+    li {
+        display: flex;
+        align-items: center;
+        gap: .8rem;
+        &::before {
+            content: '';
+            width: .55rem;
+            height: .55rem;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: #96a9d1;
+        }
+    }
+}
+
+.carrito {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.carrito-modal {
+
+    text-align: left;
+
+    &__producto {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    &__imagen {
+        width: 12rem;
+        border-radius: 1rem;
+    }
+
+    &__detalle {
+        flex: 1;
+    }
+
+    &__cantidad {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin: 1rem 0;
+
+        button {
+            min-width: 3.5rem;
+            min-height: 3.5rem;
+            border-radius: .8rem;
+        }
+    }
+
+    &__total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #94a3b8;
+        font-size: 2rem;
+    }
+}
+
+.requisitos {
+
+    &__item {
+        transition: color .2s ease;
+    }
+
+    .requisitos__item--valido {
+        color: #86efac;
+        font-weight: 600;
+
+        &::before {
+            content: '✓';
+            width: 1.2rem;
+            height: 1.2rem;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            color: #86efac;
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.inventario-modal {
+
+    overflow-x: auto;
+
+    &__tabla {
+        width: 100%;
+        min-width: 35rem;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 1.4rem;
+
+        th,
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, .35);
+        }
+
+        th {
+            font-weight: 700;
+        }
+    }
+
+    &__stock--disponible {
+        color: #15803d;
+        font-weight: 600;
+    }
+
+    &__stock--bajo {
+        color: #b45309;
+        font-weight: 600;
+    }
+
+    &__stock--agotado {
+        color: #dc2626;
+        font-weight: 600;
+    }
+}

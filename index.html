@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trabajo integrador del curso de JavaScript: diez ejercicios de programación.">
+    <meta name="theme-color" content="#0f172a">
+    <title>Trabajo integrador | JavaScript</title>
+    <link rel="stylesheet" href="./build/vendor/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="./build/css/app.css">
+</head>
+
+<body>
+    <div class="mesh" aria-hidden="true">
+        <div class="mesh__capa mesh__capa--violeta"></div>
+        <div class="mesh__capa mesh__capa--azul"></div>
+        <div class="mesh__capa mesh__capa--verde"></div>
+    </div>
+
+    <div class="pagina">
+        <header class="header contenedor">
+            <a class="header__marca" href="#inicio">
+                <span class="header__logo" aria-hidden="true">JS</span>
+                <span>JavaScript <strong>· Trabajo final</strong></span>
+            </a>
+            <span class="header__curso">JavaScript básico</span>
+        </header>
+
+        <main id="inicio" class="contenedor">
+            <div class="hero">
+                <h1 class="hero__titulo">Trabajo <span>integrador.</span></h1>
+                <p class="hero__descripcion">Diez desafíos de JavaScript, desde la manipulación del DOM hasta la gestión
+                    de arrays y objetos.</p>
+            </div>
+
+            <div class="bento" aria-label="Ejercicios del trabajo integrador">
+                <!-- Ejercicio 1: Diccionario -->
+                <section id="diccionario" class="bento__card bento__card--diccionario">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">01</span>
+                        <h2 class="bento__titulo">Diccionario</h2>
+                    </div>
+                    <p class="bento__descripcion">Buscá el significado de una palabra.</p>
+                    <form id="formDiccionario" class="formulario">
+                        <div class="formulario__campo">
+                            <label class="formulario__label" for="palabra">Palabra</label>
+                            <div class="formulario__fila">
+                                <input class="formulario__input" type="text" id="palabra" placeholder="Ej. bucle"
+                                    required>
+                                <button class="boton boton--primario" type="submit">Definición</button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="resultado resultado--celeste resultado--flex" aria-live="polite" id="recuadroCeleste">
+                        <span class="resultado__titulo">Definición</span>
+                        <p class="resultado__texto" data-resultado>La definición de la palabra aparecerá aquí.</p>
+                    </div>
+                </section>
+
+                <!-- Ejercicio 2: Comprando muebles -->
+                <section id="muebles" class="bento__card bento__card--muebles compra">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">02</span>
+                        <h2 class="bento__titulo">Comprando muebles</h2>
+                        <button class="carrito" id="abrirCarrito" type="button" aria-label="Ver carrito">
+                            <img class="carrito__imagen" src="./imagenes/canasto.png" alt="Canasto de compras">
+                            <span class="carrito__cantidad" id="contador" aria-live="polite">0</span>
+                        </button>
+                    </div>
+                    <div class="producto">
+                        <img class="producto__imagen" src="./imagenes/silla.jpg" alt="Silla de living" width="291"
+                            height="194">
+                        <div class="producto__detalle">
+                            <h3 class="producto__nombre">Silla Living</h3>
+                            <p class="producto__descripcion">Una hermosa silla para relajarte en casa.</p>
+                            <p class="producto__precio">$<span id="precioProducto">2500</span></p>
+                            <button id="comprarItem" class="boton boton--primario" type="button">Comprar</button>
+                        </div>
+                    </div>
+                    <div class="compra__acciones">
+                        <button id="sacarItem" class="boton boton--secundario" type="button">Sacar producto</button>
+                        <div class="compra__total" aria-live="polite">
+                            <span>Total a pagar</span>
+                            <strong id="totalCompra">$0</strong>
+                        </div>
+                    </div>
+                    <p class="compra__estado" data-resultado aria-live="polite"></p>
+                </section>
+
+                <!-- Ejercicio 3: Sumando productos al stock -->
+                <section id="administracion" class="bento__card bento__card--administracion">
+
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">03</span>
+                        <h2 class="bento__titulo">Sumando stock</h2>
+                    </div>
+
+                    <p class="bento__descripcion">
+                        Ingresá como administrador para agregar un producto.
+                    </p>
+
+                    <form class="formulario" id="formAdministrador">
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="usuarioAdministrador">
+                                Usuario
+                            </label>
+
+                            <input class="formulario__input" id="usuarioAdministrador" name="usuario" autocomplete="off"
+                                required>
+
+                        </div>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="passwordAdministrador">
+                                Contraseña
+                            </label>
+
+                            <div class="formulario__contrasena">
+
+                                <input class="formulario__input" type="password" id="passwordAdministrador"
+                                    autocomplete="off" required>
+
+                                <button class="formulario__ver" type="button" data-password="passwordAdministrador"
+                                    aria-label="Mostrar contraseña" aria-controls="passwordAdministrador">
+
+                                    <span class="formulario__ojo" aria-hidden="true"></span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button class="boton boton--primario" type="submit">
+                            Ingresar y agregar
+                        </button>
+
+                    </form>
+
+                    <div class="resultado" aria-live="polite" id="resultadoAdministrador">
+
+                        <p class="resultado__texto" data-resultado>
+                            Ingresá tus credenciales para agregar productos al inventario.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Ejercicio 4: Jugando con la canción -->
+                <section id="cancion" class="bento__card bento__card--cancion cancion">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">04</span>
+                        <h2 class="bento__titulo">Jugando con la canción</h2>
+                    </div>
+                    <p class="bento__descripcion">Quitá una palabra de la frase.</p>
+                    <div class="cancion__frase" aria-live="polite">
+                        <p id="fraseCancion">mi barba tiene tres pelos</p>
+                    </div>
+                    <form id="formCancion" class="formulario">
+                        <div class="formulario__campo">
+                            <label class="formulario__label" for="inputCancion">Palabra para quitar</label>
+                            <input class="formulario__input" type="text" id="inputCancion" placeholder="Ej. barba"
+                                required>
+                        </div>
+                        <button class="boton boton--primario" type="submit">Sacar palabra</button>
+                        <button id="restaurarCancion" class="boton boton--secundario" type="button">
+                            Restaurar frase
+                        </button>
+                    </form>
+                    <p class="mensaje" id="resultadoCancion" data-resultado aria-live="polite"></p>
+                </section>
+
+                <!-- Ejercicio 5: Día y noche -->
+                <section id="diaNoche" class="bento__card bento__card--dia-noche">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">05</span>
+                        <h2 class="bento__titulo">Día y noche</h2>
+                    </div>
+                    <p class="bento__descripcion">Pasá el mouse para previsualizar o hacé clic para fijar el modo.</p>
+                    <div class="escena" id="escenaDiaNoche">
+                        <div class="escena__sol" aria-hidden="true"></div>
+                        <div class="escena__colina escena__colina--primera" aria-hidden="true"></div>
+                        <div class="escena__colina escena__colina--segunda" aria-hidden="true"></div>
+                        <h3>
+                            <button class="escena__titulo" id="tituloNoche" type="button" aria-pressed="false">
+                                Noche
+                            </button>
+                        </h3>
+                        <img id="murcielago" class="escena__murcielago" src="./imagenes/murcielago.png" alt="Murciélago"
+                            hidden>
+                    </div>
+                    <p class="mensaje" id="resultadoDiaNoche" data-resultado aria-live="polite"></p>
+                </section>
+
+                <!-- Ejercicio 6: Gestión de turnos -->
+                <section id="turnos" class="bento__card bento__card--turnos turnos">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">06</span>
+                        <h2 class="bento__titulo">Gestión de turnos</h2>
+                    </div>
+                    <p class="bento__descripcion">Consultá por especialidad o encontrá el próximo turno.</p>
+                    <div class="turnos__consultas">
+                        <form class="formulario" id="formEspecialidad">
+                            <div class="formulario__campo">
+                                <label class="formulario__label" for="especialidad">Especialidad</label>
+                                <select class="formulario__input" id="especialidad" required>
+                                    <option value="" selected disabled>Seleccionar especialidad</option>
+                                    <option>Cardiología</option>
+                                    <option>Dermatología</option>
+                                    <option>Pediatría</option>
+                                    <option>Traumatología</option>
+                                    <option>Neurología</option>
+                                </select>
+                            </div>
+                            <button class="boton boton--primario" type="submit">Filtrar turnos</button>
+                        </form>
+                        <form class="formulario" id="formProximoTurno">
+                            <div class="formulario__campo">
+                                <label class="formulario__label" for="diaActual">Día actual</label>
+                                <select class="formulario__input" id="diaActual" required>
+                                    <option value="" selected disabled>Seleccionar día</option>
+                                    <option value="1">Lunes</option>
+                                    <option value="2">Martes</option>
+                                    <option value="3">Miércoles</option>
+                                    <option value="4">Jueves</option>
+                                    <option value="5">Viernes</option>
+                                    <option value="6">Sábado</option>
+                                    <option value="7">Domingo</option>
+                                </select>
+                            </div>
+                            <button class="boton boton--secundario" type="submit">Próximo turno</button>
+                        </form>
+                    </div>
+                    <div id="resultadoTurnos" class="resultado resultado--flex" aria-live="polite">
+                        <span class="resultado__titulo">Turnos</span>
+                        <p class="resultado__texto" data-resultado>Los datos de cada turno se mostrarán en este espacio.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Ejercicio 7: Confirmando contraseña -->
+                <section id="contrasena" class="bento__card bento__card--contrasena">
+
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">07</span>
+                        <h2 class="bento__titulo">Confirmar contraseña</h2>
+                    </div>
+
+                    <form id="formContrasena" class="formulario" novalidate>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="pass1">
+                                Contraseña
+                            </label>
+
+                            <div class="formulario__contrasena">
+
+                                <input class="formulario__input" type="password" id="pass1" autocomplete="new-password"
+                                    aria-describedby="requisitos" required>
+
+                                <button class="formulario__ver" type="button" data-password="pass1"
+                                    aria-label="Mostrar contraseña" aria-controls="pass1">
+
+                                    <span class="formulario__ojo" aria-hidden="true"></span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="pass2">
+                                Repetir contraseña
+                            </label>
+
+                            <div class="formulario__contrasena">
+
+                                <input class="formulario__input" type="password" id="pass2" autocomplete="new-password"
+                                    required>
+
+                                <button class="formulario__ver" type="button" data-password="pass2"
+                                    aria-label="Mostrar contraseña" aria-controls="pass2">
+
+                                    <span class="formulario__ojo" aria-hidden="true"></span>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <ul id="requisitos" class="requisitos">
+
+                            <li class="requisitos__item" data-regla="longitud">
+                                Mínimo 9 caracteres
+                            </li>
+
+                            <li class="requisitos__item" data-regla="simbolo">
+                                Al menos un símbolo: !, $, *
+                            </li>
+
+                            <li class="requisitos__item" data-regla="coincidencia">
+                                Las contraseñas deben coincidir
+                            </li>
+
+                        </ul>
+
+                        <button class="boton boton--primario" type="submit">
+                            Confirmar
+                        </button>
+
+                    </form>
+
+                    <p class="mensaje" id="resultadoContrasena" aria-live="polite"></p>
+
+                </section>
+
+                <!-- Ejercicio 8: Taller mecánico -->
+                <section id="taller" class="bento__card bento__card--taller">
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">08</span>
+                        <h2 class="bento__titulo">Taller mecánico</h2>
+                    </div>
+                    <p class="bento__descripcion">Registrá un vehículo que ingresa al taller.</p>
+                    <form id="formTaller" class="formulario" novalidate>
+                        <div class="formulario__fila formulario__fila--taller">
+                            <div class="formulario__campo">
+                                <label class="formulario__label" for="marca">Marca</label>
+                                <input class="formulario__input" id="marca" placeholder="Ej. Ford">
+                            </div>
+                            <div class="formulario__campo">
+                                <label class="formulario__label" for="anio">Año</label>
+                                <input class="formulario__input" type="number" id="anio" placeholder="2020" min="1886"
+                                    step="1">
+                            </div>
+                        </div>
+                        <div class="formulario__campo">
+                            <label class="formulario__label" for="titular">Titular</label>
+                            <input class="formulario__input" id="titular" placeholder="Nombre y apellido">
+                        </div>
+                        <button class="boton boton--primario" type="submit">Registrar vehículo</button>
+                    </form>
+                    <div class="resultado" aria-live="polite" id="resultadoTaller">
+                        <p class="resultado__texto" data-resultado>Los vehículos ingresan con estado pendiente de
+                            reparación.</p>
+                    </div>
+                    <button id="verVehiculos" class="boton boton--secundario" type="button">
+                        Ver vehículos registrados
+                    </button>
+                </section>
+
+                <!-- Ejercicio 9: Modificando productos -->
+                <section id="productos" class="bento__card bento__card--productos">
+
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">09</span>
+                        <h2 class="bento__titulo">Modificando productos</h2>
+                    </div>
+
+                    <p class="bento__descripcion">
+                        Consultá y administrá las unidades del inventario.
+                    </p>
+
+                    <form class="formulario" id="formProductos" novalidate>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="nombreProducto">
+                                Producto
+                            </label>
+
+                            <select class="formulario__input" id="nombreProducto" required>
+
+                                <option value="" selected disabled>
+                                    Seleccionar producto
+                                </option>
+
+                                <option value="agenda 2026">Agenda 2026</option>
+                                <option value="cartuchera">Cartuchera</option>
+                                <option value="pluma">Pluma</option>
+                                <option value="crayones jumbo">Crayones jumbo</option>
+                                <option value="cuaderno a4">Cuaderno A4</option>
+
+                            </select>
+
+                            <p class="mensaje" id="stockDisponible">
+                                Seleccioná un producto para consultar su stock.
+                            </p>
+
+                        </div>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="cantidadProducto">
+                                Cantidad a retirar
+                            </label>
+
+                            <input class="formulario__input" id="cantidadProducto" type="number" min="1" step="1"
+                                placeholder="1" required>
+
+                        </div>
+
+                        <button class="boton boton--primario" type="submit">
+                            Descontar stock
+                        </button>
+
+                        <button class="boton boton--secundario" id="verInventario" type="button">
+                            Ver inventario
+                        </button>
+
+                    </form>
+
+                    <div class="resultado" id="resultadoProductos" aria-live="polite">
+
+                        <p class="resultado__texto">
+                            El stock actualizado aparecerá aquí.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Ejercicio 10: Veterinaria -->
+                <section id="veterinaria" class="bento__card bento__card--veterinaria">
+
+                    <div class="bento__encabezado">
+                        <span class="bento__numero">10</span>
+                        <h2 class="bento__titulo">Veterinaria</h2>
+                    </div>
+
+                    <p class="bento__descripcion">
+                        Consultá los pacientes y sus veterinarios asignados.
+                    </p>
+
+                    <form id="formVeterinaria" class="formulario" novalidate>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="paciente">
+                                Nombre del paciente
+                            </label>
+
+                            <input class="formulario__input" id="paciente" list="listaPacientes"
+                                placeholder="Ej. Merlin" autocomplete="off" required>
+
+                            <datalist id="listaPacientes"></datalist>
+
+                        </div>
+
+                        <div class="formulario__campo">
+
+                            <label class="formulario__label" for="veterinario">
+                                Veterinario
+                            </label>
+
+                            <input class="formulario__input" id="veterinario" list="listaVeterinarios"
+                                placeholder="Ej. Marcos" autocomplete="off" required>
+
+                            <datalist id="listaVeterinarios"></datalist>
+
+                        </div>
+
+                        <button class="boton boton--primario" type="submit">
+                            Buscar paciente
+                        </button>
+
+                        <button class="boton boton--secundario" id="verPacientes" type="button">
+                            Ver pacientes
+                        </button>
+
+                    </form>
+
+                    <div class="resultado" id="resultadoVeterinaria" aria-live="polite">
+
+                        <p class="resultado__texto">
+                            La ficha del paciente aparecerá aquí.
+                        </p>
+
+                    </div>
+
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer contenedor">
+            <p class="footer__texto">Trabajo final · JavaScript</p>
+            <a class="footer__enlace" href="#inicio">Volver al inicio ↑</a>
+        </footer>
+    </div>
+
+    <script src="./build/vendor/sweetalert2/sweetalert2.min.js" defer></script>
+
+    <script src="./build/js/app.js" defer></script>
+    <script src="./build/js/ejercicios.js" defer></script>
+</body>
+
+</html>

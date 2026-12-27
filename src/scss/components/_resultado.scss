@@ -1,0 +1,35 @@
+@use '../base/variables' as v;
+
+.resultado {
+    margin-top: 1.6rem;
+    padding: 1.4rem;
+    border-radius: 1.2rem;
+    border: 1px solid rgba(164, 192, 239, .13);
+    background: rgba(9, 18, 37, .33);
+    color: #c2cfe3;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    &--flex { flex: 1; min-height: 9rem; }
+    &--celeste {
+        border-color: rgba(108, 202, 252, .27);
+        background: linear-gradient(135deg, rgba(54, 146, 207, .22), rgba(55, 105, 181, .13));
+    }
+    &__titulo {
+        display: block;
+        color: #d3eaff;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: .025em;
+        margin-bottom: .4rem;
+    }
+    &__texto { margin: 0; }
+}
+
+.mensaje, .compra__estado {
+    font-size: 1.25rem;
+    color: #c9d0e7;
+    margin-top: 1rem;
+    &:empty { display: none; }
+}
+.registros { margin: 0; padding-left: 1.8rem; &:empty { display: none; } }

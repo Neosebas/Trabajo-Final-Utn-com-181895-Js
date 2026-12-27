@@ -1,0 +1,113 @@
+@use '../base/variables' as v;
+
+// Gradient Mesh original
+.mesh {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, .08) 1px,
+            transparent 1.5px
+        ) 0 0 / 26px 26px,
+        linear-gradient(135deg, #0c142a, #0e172b, #0b202a);
+
+    &__capa {
+        position: absolute;
+        inset: -45%;
+        will-change: transform;
+
+        &--violeta {
+            background: radial-gradient(
+                ellipse 35% 35% at 32% 30%,
+                rgba(139, 92, 246, .75),
+                rgba(100, 55, 195, .35) 42%,
+                transparent 76%
+            );
+
+            transform: translate3d(
+                0,
+                var(--movimiento-violeta, 0px),
+                0
+            );
+        }
+
+        &--azul {
+            background: radial-gradient(
+                ellipse 35% 35% at 80% 25%,
+                rgba(56, 189, 248, .65),
+                rgba(22, 100, 210, .30) 42%,
+                transparent 76%
+            );
+
+            transform: translate3d(
+                0,
+                var(--movimiento-azul, 0px),
+                0
+            );
+        }
+
+        &--verde {
+            background: radial-gradient(
+                ellipse 40% 35% at 65% 75%,
+                rgba(45, 212, 191, .55),
+                rgba(15, 118, 110, .30) 42%,
+                transparent 76%
+            );
+
+            transform: translate3d(
+                0,
+                var(--movimiento-verde, 0px),
+                0
+            );
+        }
+    }
+}
+
+// Paleta exclusiva del modo día
+body:not(.modo-noche) .mesh {
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, .08) 1px,
+            transparent 1.5px
+        ) 0 0 / 26px 26px,
+        linear-gradient(
+            135deg,
+            v.$negro,
+            v.$superficie,
+            v.$negro
+        );
+
+    &__capa--violeta {
+        background: radial-gradient(
+            ellipse 35% 35% at 32% 30%,
+            rgba(v.$primario, .75),
+            rgba(v.$primario, .35) 42%,
+            transparent 76%
+        );
+    }
+
+    &__capa--azul {
+        background: radial-gradient(
+            ellipse 35% 35% at 80% 25%,
+            rgba(v.$secundario, .65),
+            rgba(v.$secundario, .30) 42%,
+            transparent 76%
+        );
+    }
+
+    &__capa--verde {
+        background: radial-gradient(
+            ellipse 40% 35% at 65% 75%,
+            rgba(v.$acento, .55),
+            rgba(v.$acento, .30) 42%,
+            transparent 76%
+        );
+    }
+}

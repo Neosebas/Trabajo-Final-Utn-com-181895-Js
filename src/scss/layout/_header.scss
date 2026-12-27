@@ -1,0 +1,80 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    padding-block: 2.6rem;
+    border-bottom: 1px solid v.$borde;
+
+    &__marca {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: -.03em;
+        strong { display: none; color: v.$gris; font-weight: 500; }
+        @include m.tablet { strong { display: inline; } }
+    }
+
+    &__logo {
+        display: grid;
+        place-items: center;
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: .9rem;
+        background: #f6dc60;
+        font-size: 1.6rem;
+        line-height: 1;
+        font-weight: 850;
+        color: #17202a;
+        box-shadow: 0 4px 22px rgba(246, 220, 96, .13);
+    }
+
+    &__curso { color: v.$gris; font-size: 1.25rem; text-align: right; }
+}
+
+.hero {
+    padding: 4.6rem 0 3rem;
+    @include m.tablet { padding: 6rem 0 4rem; }
+    &__titulo {
+        font-size: clamp(3.3rem, 5.5vw, 6.1rem);
+        font-weight: 780;
+        line-height: 1.08;
+        letter-spacing: -.065em;
+        span {
+            color: #b7b9ff;
+            background: linear-gradient(105deg, #c7b2ff 12%, #82d2ff 95%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+    &__descripcion {
+        color: v.$gris;
+        margin-top: 1.5rem;
+        max-width: 65rem;
+        font-size: clamp(1.5rem, 1.8vw, 1.75rem);
+        line-height: 1.65;
+    }
+    &__estado {
+        margin-top: 1.8rem;
+        font-size: 1.25rem;
+        color: #b7d8e8;
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        &::before {
+            content: '';
+            width: .65rem;
+            height: .65rem;
+            flex: 0 0 auto;
+            background: v.$acento;
+            box-shadow: 0 0 12px v.$acento;
+            border-radius: 50%;
+        }
+    }
+}
